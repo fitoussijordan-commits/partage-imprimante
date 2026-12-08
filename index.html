@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Partage Imprimante</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root { --bg:#0b0b0d; --card:#161619; --line:#2a2a30; --txt:#f2f2f4; --dim:#9a9aa3; --accent:#3b82f6; --ok:#34c759; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro","Segoe UI",sans-serif; background:var(--bg); color:var(--txt);
+         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .wrap { width:100%; max-width:560px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:30px; }
+  h1 { font-size:24px; margin:0 0 4px; letter-spacing:-0.02em; }
+  .sub { color:var(--dim); font-size:14px; margin:0 0 24px; }
+  .ico { width:54px; height:54px; border-radius:14px; background:linear-gradient(160deg,#3b82f6,#1d4ed8);
+         display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:16px; }
+  label { font-size:13px; color:var(--dim); display:block; margin-bottom:6px; }
+  input { width:100%; padding:12px 14px; border-radius:11px; border:1px solid var(--line); background:#0f0f12; color:var(--txt);
+          font-size:15px; outline:none; }
+  input:focus { border-color:var(--accent); }
+  button { width:100%; margin-top:14px; padding:13px; border:none; border-radius:11px; background:var(--accent); color:#fff;
+           font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; }
+  button:hover { filter:brightness(1.08); }
+  a.dl { display:flex; align-items:center; justify-content:center; width:100%; margin-top:0; padding:13px; border-radius:11px;
+         background:var(--ok); color:#fff; font-size:15px; font-weight:600; text-decoration:none; }
+  a.dl:hover { filter:brightness(1.08); }
+  .err { color:#ff6b6b; font-size:13px; margin-top:10px; min-height:16px; }
+  .hidden { display:none; }
+  .steps { margin:22px 0 0; padding:0; list-style:none; counter-reset:s; }
+  .steps li { position:relative; padding:0 0 16px 40px; counter-increment:s; font-size:14.5px; line-height:1.5; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:-2px; width:26px; height:26px; border-radius:50%;
+       background:#23232a; color:var(--txt); font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  .steps li:last-child { padding-bottom:0; }
+  .sec { margin-top:26px; }
+  .sec h2 { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--dim); margin:0 0 12px; }
+  .tip { background:#0f0f12; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13px; color:var(--dim); margin-top:18px; }
+  b { color:var(--txt); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="gate" class="card">
+    <div class="ico">🖨️</div>
+    <h1>Partage Imprimante</h1>
+    <p class="sub">Accès réservé. Entre le mot de passe pour continuer.</p>
+    <label for="pw">Mot de passe</label>
+    <input id="pw" type="password" autocomplete="off" placeholder="••••••••">
+    <button onclick="entrer()">Entrer</button>
+    <div id="err" class="err"></div>
+  </div>
+
+  <div id="app" class="card hidden">
+    <div class="ico">🖨️</div>
+    <h1>Partage Imprimante</h1>
+    <p class="sub">Rend l'imprimante USB de ce Mac disponible pour tout le réseau. Sans droits admin.</p>
+
+    <a class="dl" href="Partage%20Imprimante.zip" download>⬇︎ Télécharger l'app</a>
+
+    <div class="sec">
+      <h2>Sur le Mac relié à l'imprimante</h2>
+      <ol class="steps">
+        <li>Télécharge l'app ci-dessus, puis double-clique le fichier <b>.zip</b> pour en sortir « Partage Imprimante ».</li>
+        <li>Mets-la dans <b>Applications</b> (ou garde-la où tu veux).</li>
+        <li><b>Clic droit</b> dessus → <b>Ouvrir</b> → <b>Ouvrir</b> (une seule fois, car l'app vient du web).</li>
+        <li>Une icône imprimante <b>🖨️</b> apparaît en haut à droite. Clique-la → <b>Imprimante à partager</b> et choisis la bonne (l'USB est repérée).</li>
+        <li>Toujours dans ce menu → coche <b>Lancer au démarrage</b>. C'est fini : elle restera partagée.</li>
+      </ol>
+    </div>
+
+    <div class="sec">
+      <h2>Sur tes autres Mac</h2>
+      <ol class="steps">
+        <li><b>Réglages Système</b> → <b>Imprimantes et scanners</b> → <b>Ajouter une imprimante</b>.</li>
+        <li>Dans la liste, choisis <b>« &lt;nom&gt; (ce Mac) »</b> puis <b>Ajouter</b>.</li>
+        <li>Imprime normalement : le document part vers l'imprimante USB de l'autre Mac.</li>
+      </ol>
+    </div>
+
+    <div class="tip">⚠︎ Les deux Mac doivent être sur le <b>même réseau</b> (même Wi-Fi / LAN), et le Mac relié à l'imprimante doit être allumé et la session ouverte.</div>
+  </div>
+
+</div>
+
+<script>
+  // Garde-fou cosmétique : la page est publique, ce mot de passe cache juste le bouton.
+  const MDP = "bureau2026";
+  function entrer(){
+    const v = document.getElementById('pw').value.trim();
+    if (v === MDP){
+      document.getElementById('gate').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+    } else {
+      document.getElementById('err').textContent = "Mot de passe incorrect.";
+    }
+  }
+  document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') entrer(); });
+</script>
+</body>
+</html>

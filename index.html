@@ -59,6 +59,17 @@
     <a class="dl" href="Partage%20Imprimante.zip" download>⬇︎ Télécharger l'app</a>
 
     <div class="sec">
+      <h2>Si « Apple ne peut pas vérifier… » au lancement</h2>
+      <p style="font-size:13.5px;color:var(--dim);margin:0 0 10px;line-height:1.5">
+        Normal : l'app n'est pas signée par Apple. <b>Le plus simple :</b> clic droit sur l'app → <b>Ouvrir</b> → <b>Ouvrir</b>.
+        Sinon, colle cette ligne dans le Terminal (sans mot de passe admin) :</p>
+      <code id="cmd" style="display:block;background:#0f0f12;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:12px;color:var(--txt);overflow-x:auto;white-space:nowrap;font-family:ui-monospace,Menlo,monospace">find ~/Downloads -maxdepth 3 -name "Partage Imprimante*.app" -exec xattr -dr com.apple.quarantine {} \;</code>
+      <button onclick="copier()">Copier la commande</button>
+      <div id="copmsg" class="err" style="color:var(--ok)"></div>
+      <p style="font-size:12.5px;color:var(--dim);margin:6px 0 0">Un fichier « OUVRIR - a lire.txt » est aussi inclus dans le téléchargement.</p>
+    </div>
+
+    <div class="sec">
       <h2>Sur le Mac relié à l'imprimante</h2>
       <ol class="steps">
         <li>Télécharge l'app ci-dessus, puis double-clique le fichier <b>.zip</b> pour en sortir « Partage Imprimante ».</li>
@@ -96,6 +107,16 @@
     }
   }
   document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') entrer(); });
+
+  async function copier(){
+    const t = document.getElementById('cmd').textContent;
+    try { await navigator.clipboard.writeText(t); document.getElementById('copmsg').textContent = "Commande copiée ✓"; }
+    catch(_) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.getElementById('copmsg').textContent = "Sélectionnée — fais ⌘C pour copier.";
+    }
+  }
 </script>
 </body>
 </html>

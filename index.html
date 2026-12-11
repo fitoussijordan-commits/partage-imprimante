@@ -54,9 +54,20 @@
   <div id="app" class="card hidden">
     <div class="ico">🖨️</div>
     <h1>Partage Imprimante</h1>
-    <p class="sub">Rend l'imprimante USB de ce Mac disponible pour tout le réseau. Sans droits admin.</p>
+    <p class="sub">Agent d'impression (comme PrintNode) et partage d'imprimante USB sur le réseau. Sans droits admin.</p>
 
-    <a class="dl" href="Partage%20Imprimante.zip" download>⬇︎ Télécharger l'app</a>
+    <div class="sec" style="margin-top:0">
+      <h2>Installation en une ligne (recommandé)</h2>
+      <p style="font-size:13.5px;color:var(--dim);margin:0 0 10px;line-height:1.5">
+        Ouvre le <b>Terminal</b>, colle cette ligne et appuie sur Entrée. Pas de mot de passe, pas d'alerte Apple :
+        l'app s'installe dans ton dossier Applications, démarre toute seule à chaque ouverture de session et se relance si elle plante.
+        Pour mettre à jour, relance la même ligne.</p>
+      <code id="inst" style="display:block;background:#0f0f12;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:12px;color:var(--txt);overflow-x:auto;white-space:nowrap;font-family:ui-monospace,Menlo,monospace">curl -fsSL https://fitoussijordan-commits.github.io/partage-imprimante/installer.sh | bash</code>
+      <button onclick="copierInst()">Copier la ligne d'installation</button>
+      <div id="instmsg" class="err" style="color:var(--ok)"></div>
+    </div>
+
+    <a class="dl" href="Partage%20Imprimante.zip" download>⬇︎ Ou télécharger l'app à la main</a>
 
     <div class="sec">
       <h2>Si « Apple ne peut pas vérifier… » au lancement</h2>
@@ -116,6 +127,11 @@
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
       document.getElementById('copmsg').textContent = "Sélectionnée — fais ⌘C pour copier.";
     }
+  }
+  function copierInst(){
+    navigator.clipboard.writeText(document.getElementById('inst').textContent).then(()=>{
+      document.getElementById('instmsg').textContent = "Copié. Colle-la dans le Terminal.";
+    });
   }
 </script>
 </body>

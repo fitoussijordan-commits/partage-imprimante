@@ -6,7 +6,16 @@
 # Sans mot de passe administrateur : l'app va dans ~/Applications et démarre
 # toute seule à l'ouverture de session (relancée si elle plante).
 set -e
-ZIP_URL="https://fitoussijordan-commits.github.io/partage-imprimante/Partage%20Imprimante.zip"
+SITE="https://fitoussijordan-commits.github.io/partage-imprimante"
+# macOS 12 et plus : version complète. macOS 10.13 à 11 : version « ancien Mac »
+# (agent d'impression seul, piloté depuis l'icône de la barre des menus).
+MAJEUR=$(sw_vers -productVersion | cut -d. -f1)
+if [ "$MAJEUR" -ge 12 ] 2>/dev/null; then
+  ZIP_URL="$SITE/Partage%20Imprimante.zip"
+else
+  ZIP_URL="$SITE/Partage%20Imprimante%20ancien.zip"
+  echo "→ macOS $(sw_vers -productVersion) : version pour ancien Mac."
+fi
 DEST="$HOME/Applications"
 APP="$DEST/Partage Imprimante.app"
 EXE="$APP/Contents/MacOS/PartageImprimante"
